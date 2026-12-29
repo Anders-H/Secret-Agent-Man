@@ -1,5 +1,6 @@
 using System;
 using System.Globalization;
+using System.Linq;
 
 namespace SecretAgentMan.Scenes.Rooms;
 
@@ -19,7 +20,7 @@ internal sealed class LevelConfiguration
         if (zeroBasedLevel < 3)
         {
             var names = (getSetting(prefix + "RoomNames")
-                ?? throw new FormatException($"Missing {prefix}RoomNames.")).Split(';', StringSplitOptions.TrimEntries);
+                ?? throw new FormatException($"Missing {prefix}RoomNames.")).Split(';').Select(name => name.Trim()).ToArray();
 
             if (names.Length != RoomCount || Array.Exists(names, string.IsNullOrWhiteSpace))
                 throw new FormatException($"{prefix}RoomNames must contain {RoomCount} nonempty names.");
@@ -64,7 +65,7 @@ internal sealed class LevelConfiguration
 
     internal static int[] ParseCounts(string key, string? value)
     {
-        var parts = value?.Split(',', StringSplitOptions.TrimEntries);
+        var parts = value?.Split(',').Select(part => part.Trim()).ToArray();
 
         if (parts == null || parts.Length != RoomCount)
             throw new FormatException($"{key} must contain {RoomCount} counts.");

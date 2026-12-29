@@ -393,3 +393,9 @@ FodyWeavers.xsd
 /Website/highscore/config.php
 sam_online_highscore_toolkit_tests/
 SecretAgentMan.Tests/
+
+# Keep regression sources referenced by the solution.
+!SecretAgentMan/SecretAgentMan.Tests/
+SecretAgentMan/SecretAgentMan.Tests/*
+!SecretAgentMan/SecretAgentMan.Tests/*.cs
+!SecretAgentMan/SecretAgentMan.Tests/*.csproj

@@ -1,4 +1,4 @@
-﻿
+
 namespace sam_online_highscore_toolkit;
 
 public class GlobalHighscore
@@ -6,7 +6,7 @@ public class GlobalHighscore
     public int Position { get; internal set; }
     public int Score { get; }
     public string TimeRaw { get; set; }
-    public DateOnly Date { get; }
+    public DateTime Date { get; }
     public string PlayerName { get; }
 
     public GlobalHighscore() : this(0, 0, "1980-01-01", "")
@@ -26,15 +26,15 @@ public class GlobalHighscore
         PlayerName = playerName;
     }
 
-    public GlobalHighscore(int position, int score, DateOnly date, string playerName)
+    public GlobalHighscore(int position, int score, DateTime date, string playerName)
     {
         Position = position;
         Score = score;
         TimeRaw = "";
-        Date = date;
+        Date = date.Date;
         PlayerName = playerName;
     }
 
-    private static DateOnly ParseDate(string date) =>
-        DateOnly.ParseExact(date, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+    private static DateTime ParseDate(string date) =>
+        DateTime.ParseExact(date, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
 }

@@ -28,8 +28,18 @@ public sealed class HighscoreServicesTests
         Assert.HasCount(2, scores);
         Assert.AreEqual(100, scores[0].Score);
         Assert.AreEqual("abc", scores[0].PlayerName);
-        Assert.AreEqual(new DateOnly(2026, 11, 20), scores[0].Date);
+        Assert.AreEqual(new DateTime(2026, 11, 20), scores[0].Date);
         Assert.AreEqual(2, scores[1].Position);
+    }
+
+    [TestMethod]
+    public async Task WhitespaceInCsvIsTrimmedOnFramework()
+    {
+        using var client = new HttpClient(new Handler(_ => Task.FromResult(Response(" ; 100 | 2026-11-20 | abc ; ;"))));
+        var scores = await new HighscoreServices(new TestSettings(), client).GetGlobalHighscores();
+        Assert.HasCount(1, scores);
+        Assert.AreEqual("abc", scores[0].PlayerName);
+        Assert.AreEqual(new DateTime(2026, 11, 20), scores[0].Date);
     }
 
     [TestMethod]

@@ -1,4 +1,4 @@
-﻿namespace sam_online_highscore_toolkit;
+namespace sam_online_highscore_toolkit;
 
 public class GlobalHighscoreList : List<GlobalHighscore>
 {
@@ -12,7 +12,7 @@ public class GlobalHighscoreList : List<GlobalHighscore>
 
         var count = parts.Count;
         var position = 0;
-        var date = new DateOnly(1980, 1, 1);
+        var date = new DateTime(1980, 1, 1);
 
         foreach (var part in parts)
         {

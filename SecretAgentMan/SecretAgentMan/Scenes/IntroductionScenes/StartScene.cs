@@ -67,7 +67,7 @@ public class StartScene : Scene
     {
         if (_highscoreUpdate?.IsCompleted == true)
         {
-            Game1.GlobalHighscores = _highscoreUpdate.IsCompletedSuccessfully
+            Game1.GlobalHighscores = _highscoreUpdate.Status == TaskStatus.RanToCompletion
                 ? _highscoreUpdate.GetAwaiter().GetResult()
                 : GlobalHighscoreList.CreateSubtitleMessage("failed to update global highscore list");
 

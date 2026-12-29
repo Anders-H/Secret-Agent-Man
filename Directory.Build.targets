@@ -1,0 +1,10 @@
+<Project>
+  <!-- MonoGame 3.8.0 bundles MGCB as a .NET Core 3.1 tool. Allow the build
+       tool to run on the installed modern runtime without changing net48 apps. -->
+  <Target Name="ConfigureLegacyMGCB" BeforeTargets="RunContentBuilder" Condition="'$(MGCBPath)' != ''">
+    <PropertyGroup>
+      <DotnetCommand>dotnet --roll-forward Major</DotnetCommand>
+      <MGCBPath>&quot;$(MGCBPath)&quot;</MGCBPath>
+    </PropertyGroup>
+  </Target>
+</Project>

@@ -40,9 +40,9 @@ public class HighscoreServices
     private static GlobalHighscoreList Parse(string data)
     {
         var result = new GlobalHighscoreList();
-        foreach (var record in data.Split(';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
+        foreach (var record in data.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).Select(record => record.Trim()).Where(record => record.Length > 0))
         {
-            var parts = record.Split('|', StringSplitOptions.TrimEntries);
+            var parts = record.Split('|').Select(part => part.Trim()).ToArray();
             if (parts.Length != 3 || string.IsNullOrWhiteSpace(parts[2]))
                 throw new FormatException("Invalid highscore record.");
             result.Add(new GlobalHighscore(result.Count + 1,
